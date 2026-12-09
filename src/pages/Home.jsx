@@ -1,20 +1,23 @@
+
 import { useState, useEffect } from "react";
 
 function Home() {
   const [count, setCount] = useState(0);
+
   const [message, setMessage] = useState(
     "Welcome to my React Student Portal!"
   );
 
+  // useEffect runs whenever count changes
   useEffect(() => {
-    document.title = "Home | Student Portal";
+    document.title = `Counter: ${count} | Student Portal`;
 
-    console.log("Home component mounted");
+    console.log("Counter updated:", count);
 
     return () => {
-      console.log("Home component unmounted");
+      console.log("Cleaning up previous effect");
     };
-  }, []);
+  }, [count]);
 
   return (
     <div className="page">
@@ -25,7 +28,9 @@ function Home() {
 
         <button
           onClick={() =>
-            setMessage("Thank you for visiting my React application!")
+            setMessage(
+              "Thank you for visiting my React application!"
+            )
           }
         >
           Change Message
@@ -51,6 +56,7 @@ function Home() {
 
         <div className="info">
           <h3>What is React?</h3>
+
           <p>
             React is a JavaScript library used to build
             interactive user interfaces.
